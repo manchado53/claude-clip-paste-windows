@@ -19,7 +19,7 @@ After:   Win+Shift+S  ->  Ctrl+V  ->  image pasted       :)
 One line in **PowerShell**:
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/claude-clip-paste-windows/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/main/install.ps1 | iex
 ```
 
 That's it. It starts immediately and auto-starts at every login. No admin needed.
@@ -31,7 +31,7 @@ That's it. It starts immediately and auto-starts at every login. No admin needed
 ## Uninstall
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/claude-clip-paste-windows/main/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/main/uninstall.ps1 | iex
 ```
 
 Stops the watcher, removes auto-start, deletes everything. Clipboard back to normal.

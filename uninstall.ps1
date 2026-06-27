@@ -3,7 +3,7 @@
 #  Stops the watcher, removes auto-start, and deletes the installed files.
 #
 #  Run (one line in PowerShell):
-#    irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/claude-clip-paste-windows/main/uninstall.ps1 | iex
+#    irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/main/uninstall.ps1 | iex
 # ============================================================================
 
 $ErrorActionPreference = 'SilentlyContinue'

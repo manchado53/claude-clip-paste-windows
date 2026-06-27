@@ -1,6 +1,6 @@
 # ============================================================================
 #  Claude Clip Paste (Windows) - INSTALLER
-#  https://github.com/YOUR_GITHUB_USERNAME/claude-clip-paste-windows
+#  https://github.com/manchado53/claude-clip-paste-windows
 #
 #  Lets you snip a screenshot (Win+Shift+S) and paste it straight into
 #  Claude Code with Ctrl+V. It does this by watching the clipboard: when a
@@ -9,7 +9,7 @@
 #  image. No admin. No external downloads. Pure Windows.
 #
 #  Install (one line in PowerShell):
-#    irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/claude-clip-paste-windows/main/install.ps1 | iex
+#    irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/main/install.ps1 | iex
 # ============================================================================
 
 $ErrorActionPreference = 'Stop'
