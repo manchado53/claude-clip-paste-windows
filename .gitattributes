@@ -1,0 +1,8 @@
+# Keep line endings stable so the file served from GitHub raw matches what was
+# committed (important: the installer downloads clip-image-bridge.ps1 verbatim).
+* text=auto
+
+# PowerShell + VBS run fine with CRLF on Windows; pin them so they don't churn.
+*.ps1  text eol=crlf
+*.vbs  text eol=crlf
+*.md   text eol=lf

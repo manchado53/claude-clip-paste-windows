@@ -1,0 +1,10 @@
+# Local artifacts — nothing from this tool should be committed
+*.log
+*.png
+shot-*.png
+
+# OS / editor cruft
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
