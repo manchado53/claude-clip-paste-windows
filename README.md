@@ -1,6 +1,6 @@
 # Claude Clip Paste (Windows)
 
-**v1.1.0** · Snip a screenshot, then `Ctrl+V` it straight into Claude Code. No saving files by hand.
+**v1.1.1** · Snip a screenshot, then `Ctrl+V` it straight into Claude Code. No saving files by hand.
 
 On Windows, pasting a fresh `Win+Shift+S` screenshot into Claude Code does nothing —
 the picture silently vanishes. This is a known, still-open problem
@@ -19,7 +19,7 @@ After:   Win+Shift+S  ->  Ctrl+V  ->  image pasted       :)
 One line in **PowerShell** (pinned to an immutable release tag):
 
 ```powershell
-irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.1/install.ps1 | iex
 ```
 
 It starts immediately and auto-starts at every login. No admin needed.
@@ -49,7 +49,7 @@ files, and starts the new one. Safe to run repeatedly.
 ## Uninstall
 
 ```powershell
-irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.0/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.1/uninstall.ps1 | iex
 ```
 
 Stops the watcher, removes auto-start, deletes the files, screenshots, and log.
@@ -103,7 +103,7 @@ Copied file ................ untouched
 ```
 
 That last point matters: earlier versions rewrote the clipboard on **every**
-image copy and could strip the HTML/rich data. v1.1.0 only acts on true snips.
+image copy and could strip the HTML/rich data. v1.1.1 only acts on true snips.
 
 ---
 

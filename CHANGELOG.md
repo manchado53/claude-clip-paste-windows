@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-06-27
+
+### Fixed
+- Cosmetic: the installer success banner no longer prints a doubled "v"
+  (e.g. "vv1.1.0"). No functional change to the watcher.
+
 ## [1.1.0] - 2026-06-27
 
 Hardening release based on a multi-reviewer pass (security, correctness,

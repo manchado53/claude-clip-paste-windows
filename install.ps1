@@ -1,5 +1,5 @@
 # ============================================================================
-#  Claude Clip Paste (Windows) - INSTALLER  v1.1.0
+#  Claude Clip Paste (Windows) - INSTALLER  v1.1.1
 #  https://github.com/manchado53/claude-clip-paste-windows
 #
 #  Downloads the watcher (clip-image-bridge.ps1 - the SAME file you can read in
@@ -7,11 +7,11 @@
 #  it to auto-start at login. No admin. No registry. Reads only the clipboard.
 #
 #  Install (one line in PowerShell):
-#    irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.0/install.ps1 | iex
+#    irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.1/install.ps1 | iex
 # ============================================================================
 
 $ErrorActionPreference = 'Stop'
-$Ref = 'v1.1.0'   # pinned ref the watcher is fetched from (immutable tag)
+$Ref = 'v1.1.1'   # pinned ref the watcher is fetched from (immutable tag)
 
 function Say($msg, $color = 'Gray') { Write-Host $msg -ForegroundColor $color }
 

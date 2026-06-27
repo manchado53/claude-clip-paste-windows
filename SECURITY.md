@@ -33,8 +33,8 @@ The one-liner runs `install.ps1`, which downloads `clip-image-bridge.ps1`. Both 
 short and in this repo. To inspect without running:
 
 ```powershell
-irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.0/install.ps1 -OutFile install.ps1
-irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.0/clip-image-bridge.ps1 -OutFile clip-image-bridge.ps1
+irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.1/install.ps1 -OutFile install.ps1
+irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.1/clip-image-bridge.ps1 -OutFile clip-image-bridge.ps1
 # read them, then run install.ps1 yourself
 ```
 

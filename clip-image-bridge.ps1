@@ -1,5 +1,5 @@
 # ============================================================================
-#  Claude Clip Image Bridge  --  v1.1.0
+#  Claude Clip Image Bridge  --  v1.1.1
 #
 #  This is the ACTUAL script the installer downloads and runs. Read it before
 #  trusting the tool.
@@ -17,7 +17,7 @@
 # ============================================================================
 param([switch]$RunOnce)
 
-$Version        = '1.1.0'
+$Version        = '1.1.1'
 $PollMs         = 300                  # clipboard poll interval
 $RetentionHours = 6                    # how long saved PNGs live
 $MutexName      = 'ClaudeClipImageBridgeSingleton'
