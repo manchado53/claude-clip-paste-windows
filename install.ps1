@@ -77,7 +77,7 @@ $now = Get-Watchers | Where-Object { $_.ProcessId -notin $oldIds }
 
 Say ""
 if ($now) {
-    Say "Installed and running (v$Ref)." 'Green'
+    Say "Installed and running ($Ref)." 'Green'
     Say "Now: snip with Win+Shift+S, wait ~1 second, then Ctrl+V in Claude Code." 'White'
     Say "(If Ctrl+V does nothing, your Claude Code build may use Alt+V instead.)" 'DarkGray'
     Say "Check status later: Get-Content `"$env:TEMP\claude-clip-images\bridge.log`" -Tail 5" 'DarkGray'
