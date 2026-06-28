@@ -1,17 +1,21 @@
 # ============================================================================
-#  Claude Clip Paste (Windows) - INSTALLER  v1.1.1
+#  Claude Clip Paste (Windows) - INSTALLER  v1.2.0
 #  https://github.com/manchado53/claude-clip-paste-windows
 #
 #  Downloads the watcher (clip-image-bridge.ps1 - the SAME file you can read in
 #  the repo), installs it under %LOCALAPPDATA%, starts it hidden, and registers
 #  it to auto-start at login. No admin. No registry. Reads only the clipboard.
 #
+#  v1.2.0: converts ANY copied image (snips, website images, most app images),
+#  not just snips. It saves a PNG of each to %TEMP% for ~1h, and skips live
+#  Office/OLE objects. See README / SECURITY.md.
+#
 #  Install (one line in PowerShell):
-#    irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.1/install.ps1 | iex
+#    irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.2.0/install.ps1 | iex
 # ============================================================================
 
 $ErrorActionPreference = 'Stop'
-$Ref = 'v1.1.1'   # pinned ref the watcher is fetched from (immutable tag)
+$Ref = 'v1.2.0'   # pinned ref the watcher is fetched from (immutable tag)
 
 function Say($msg, $color = 'Gray') { Write-Host $msg -ForegroundColor $color }
 
@@ -78,7 +82,9 @@ $now = Get-Watchers | Where-Object { $_.ProcessId -notin $oldIds }
 Say ""
 if ($now) {
     Say "Installed and running ($Ref)." 'Green'
-    Say "Now: snip with Win+Shift+S, wait ~1 second, then Ctrl+V in Claude Code." 'White'
+    Say "Now: copy any image (snip with Win+Shift+S, or copy from a website), wait" 'White'
+    Say "~1 second, then Ctrl+V in Claude Code." 'White'
+    Say "Note: this version saves a PNG of each copied image to %TEMP% for ~1h." 'DarkGray'
     Say "(If Ctrl+V does nothing, your Claude Code build may use Alt+V instead.)" 'DarkGray'
     Say "Check status later: Get-Content `"$env:TEMP\claude-clip-images\bridge.log`" -Tail 5" 'DarkGray'
 } else {

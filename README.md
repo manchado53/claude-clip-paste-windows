@@ -1,15 +1,15 @@
 # Claude Clip Paste (Windows)
 
-**v1.1.1** · Snip a screenshot, then `Ctrl+V` it straight into Claude Code. No saving files by hand.
+**v1.2.0** · Copy an image — a screenshot **or an image from a website** — and `Ctrl+V` it straight into Claude Code.
 
-On Windows, pasting a fresh `Win+Shift+S` screenshot into Claude Code does nothing —
-the picture silently vanishes. This is a known, still-open problem
+On Windows, pasting a copied image into Claude Code does nothing — the picture
+silently vanishes. This is a known, still-open problem
 ([anthropics/claude-code#26679](https://github.com/anthropics/claude-code/issues/26679),
 [#22068](https://github.com/anthropics/claude-code/issues/22068)). This tiny tool fixes it.
 
 ```
-Before:  Win+Shift+S  ->  Ctrl+V  ->  nothing happens   :(
-After:   Win+Shift+S  ->  Ctrl+V  ->  image pasted       :)
+Before:  copy image  ->  Ctrl+V  ->  nothing happens   :(
+After:   copy image  ->  Ctrl+V  ->  image pasted       :)
 ```
 
 ---
@@ -19,12 +19,13 @@ After:   Win+Shift+S  ->  Ctrl+V  ->  image pasted       :)
 One line in **PowerShell** (pinned to an immutable release tag):
 
 ```powershell
-irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.1/install.ps1 | iex
+irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.2.0/install.ps1 | iex
 ```
 
 It starts immediately and auto-starts at every login. No admin needed.
 
-**Use it:** snip with `Win+Shift+S`, wait ~1 second, then `Ctrl+V` in Claude Code.
+**Use it:** copy any image (`Win+Shift+S` snip, or "Copy image" on a website),
+wait ~1 second, then `Ctrl+V` in Claude Code.
 
 > If `Ctrl+V` does nothing, your Claude Code build may use **`Alt+V`** for paste — try that.
 
@@ -49,14 +50,14 @@ files, and starts the new one. Safe to run repeatedly.
 ## Uninstall
 
 ```powershell
-irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.1/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.2.0/uninstall.ps1 | iex
 ```
 
 Stops the watcher, removes auto-start, deletes the files, screenshots, and log.
 
 ---
 
-## Why the screenshot vanishes
+## Why the image vanishes
 
 The clipboard holds several formats at once:
 
@@ -67,43 +68,49 @@ The clipboard holds several formats at once:
       |-- "text"   -> words
 ```
 
-A `Win+Shift+S` snip fills only the **image** box. Claude Code on Windows looks
-in the **files** box, finds it empty, and pastes nothing.
+A copied image fills the **image** box (and maybe text/HTML). Claude Code on
+Windows looks in the **files** box, finds it empty, and pastes nothing.
 
 ## How the fix works
 
-A tiny PowerShell loop watches the clipboard. When it sees a **genuine
-screenshot** — an image with no text/HTML/RTF and no file already attached — it:
+A tiny PowerShell loop watches the clipboard. When you copy an image, it:
 
 ```
 1. saves the pixels to a PNG on disk
-2. puts that file path in the "files" box
-3. keeps the original image in the "image" box
+2. adds that file path to the "files" box
+3. keeps everything that was already on the clipboard (image, text, HTML, ...)
 ```
 
-So the clipboard ends up with **both**:
+So the clipboard ends up with the file Claude Code needs **plus** everything it
+had before:
 
 ```
    [ Clipboard ]
-      |-- "image"  -> pixels     OK  Paint still works
-      |-- "files"  -> shot.png   OK  Claude Code works
+      |-- "image" -> pixels     OK  Paint still works
+      |-- "files" -> shot.png   OK  Claude Code works
+      |-- "text"/"HTML" (if any) -> kept, so rich paste elsewhere still works
 ```
 
 It checks the clipboard's change-counter every 300 ms, so cost is negligible.
 
-### What it touches — and what it leaves alone
+### What it converts — and what it leaves alone
 
 ```
-Win+Shift+S snip ........... converted (file added, image kept)   ✅
-Image copied from a browser
-  / Word / email (has text
-  or HTML attached) ........ LEFT ALONE — rich paste stays intact  ✅
-Copied text ................ untouched
-Copied file ................ untouched
+Win+Shift+S snip ............ converted (file added, image kept)         ✅
+Image copied from a website
+  (image + HTML/text) ....... converted; HTML/text PRESERVED so paste
+                              into email/Word stays formatted            ✅
+Most app images ............. converted                                  ✅
+Live Office/OLE objects
+  (Excel/Word/PowerPoint
+   embedded/linked objects) . LEFT ALONE — these can't be reproduced
+                              safely, so snip them instead               ⏭
+Copied text / copied file ... untouched                                  ⏭
 ```
 
-That last point matters: earlier versions rewrote the clipboard on **every**
-image copy and could strip the HTML/rich data. v1.1.1 only acts on true snips.
+It is **SAFE by design**: if it cannot reproduce every existing clipboard format
+exactly, or the clipboard changes mid-rebuild, it aborts and writes nothing —
+your copy is left exactly as it was.
 
 ---
 
@@ -120,11 +127,14 @@ image copy and could strip the HTML/rich data. v1.1.1 only acts on true snips.
 | Very old Claude Code where paste is `Alt+V` | Use `Alt+V` |
 
 It is honest about its limits: it targets the **common Windows desktop user**,
-not literally every machine.
+not literally every machine. (Some exotic image formats it can't read are left
+alone — so "any image" means "any image Windows can hand it as a bitmap.")
 
 ## Troubleshooting
 
-- **Nothing pastes:** check it's running (`bridge.log` above). Wait ~1s after snipping. Try `Alt+V`.
+- **Nothing pastes:** check it's running (`bridge.log` above). Wait ~1s after copying. Try `Alt+V`.
+- **A website image didn't convert:** check `bridge.log`; if it logged `abort: ...`
+  it left your copy untouched on purpose. Snipping it always works.
 - **Antivirus / Defender blocked it:** a hidden auto-start script that watches the
   clipboard looks malware-shaped, so AV may quarantine the `.vbs`. Allow it, or run
   the watcher manually for the session:
@@ -142,18 +152,19 @@ not literally every machine.
 
 Startup folder\ClaudeClipImageBridge.vbs   auto-start at login
 
-%TEMP%\claude-clip-images\    saved screenshots + bridge.log (PNGs auto-deleted after ~6 hours)
+%TEMP%\claude-clip-images\    saved images + bridge.log (PNGs auto-deleted after ~1 hour)
 ```
 
 No registry changes. No admin. Only one small download (the watcher script).
 
 ## Security note
 
-This watches your clipboard and, **for screenshots only**, writes a PNG to
-`%TEMP%\claude-clip-images\`. Be aware: if you snip something sensitive (a
-password, a private document), a plaintext PNG of it sits in your per-user temp
-folder for up to ~6 hours before auto-deletion. Nothing is ever uploaded or sent
-anywhere — all code is in this repo, in plain text. See [SECURITY.md](SECURITY.md).
+This watches your clipboard and, **for every image you copy**, writes a PNG to
+`%TEMP%\claude-clip-images\`. Be aware: if you copy something sensitive (a
+screenshot of a password, a private document), a plaintext PNG of it sits in your
+per-user temp folder for up to ~1 hour before auto-deletion (capped in count and
+size). Nothing is ever uploaded or sent anywhere — all code is in this repo, in
+plain text. See [SECURITY.md](SECURITY.md).
 
 ## License
 

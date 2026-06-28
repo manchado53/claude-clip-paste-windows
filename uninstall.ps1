@@ -1,9 +1,9 @@
 # ============================================================================
-#  Claude Clip Paste (Windows) - UNINSTALLER  v1.1.1
+#  Claude Clip Paste (Windows) - UNINSTALLER  v1.2.0
 #  Stops the watcher, removes auto-start, and deletes the installed files.
 #
 #  Run (one line in PowerShell):
-#    irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.1.1/uninstall.ps1 | iex
+#    irm https://raw.githubusercontent.com/manchado53/claude-clip-paste-windows/v1.2.0/uninstall.ps1 | iex
 # ============================================================================
 
 function Say($msg, $color = 'Gray') { Write-Host $msg -ForegroundColor $color }

@@ -3,6 +3,34 @@
 All notable changes to this project are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-06-27
+
+Converts copied images, not just snips — so website images (and most app images)
+paste into Claude Code too. Designed and hardened via a plan-review that rejected a
+broader "any image" first draft; this is the narrowed, safer version.
+
+### Added
+- **Convert any clipboard image, not just screenshots.** Copy an image from a
+  website / Word / most apps and `Ctrl+V` it into Claude Code. The watcher preserves
+  every existing clipboard format (image, text, HTML, app-private) and adds a
+  file-drop, so rich paste into email/Word elsewhere stays intact.
+- A small rolling `bridge.log` now records `abort:`/`skip:` reasons, not just successes.
+
+### Safety / behavior
+- **Skips live Office/OLE objects** (`Embed Source`, `Link Source`,
+  `Object Descriptor`, `Link Source Descriptor`) — those can't be reproduced
+  faithfully, so they're left untouched. (`Ole Private Data` is intentionally not in
+  that list: Windows attaches it to ordinary image clipboards, so it isn't a
+  live-object signal.)
+- **SAFE rebuild:** aborts and writes nothing if any format can't be reproduced
+  (throws or reads back null) or if the clipboard changes mid-rebuild (atomic
+  sequence-number guard) — never clobbers a newer copy or silently drops a format.
+- The image is re-attached via `SetImage` (reliable) rather than trusting the raw
+  format copy; the captured bitmap is disposed on every path (no GDI leak).
+- A short debounce skips an identical image re-asserted within a few seconds
+  (stops a fight-loop with apps that republish the clipboard each tick).
+- Retention shortened to ~1 hour with hard caps on file count and total size.
+
 ## [1.1.1] - 2026-06-27
 
 ### Fixed
